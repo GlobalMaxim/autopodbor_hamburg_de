@@ -1,4 +1,39 @@
 {
+  "meta": {
+    "home": {
+      "title": "Подбор и проверка авто в Гамбурге"
+    },
+    "about": {
+      "title": "О нас"
+    },
+    "how": {
+      "title": "Как это работает"
+    },
+    "cases": {
+      "title": "Кейсы"
+    },
+    "reviews": {
+      "title": "Отзывы клиентов"
+    },
+    "contacts": {
+      "title": "Контакты"
+    },
+    "videoReports": {
+      "title": "Видеоотчёты"
+    },
+    "check": {
+      "title": "Проверка авто перед покупкой в Германии"
+    },
+    "pick": {
+      "title": "Подбор авто под ключ в Германии"
+    },
+    "impressum": {
+      "title": "Impressum"
+    },
+    "datenschutz": {
+      "title": "Datenschutz"
+    }
+  },
   "breadcrumbs": {
     "ariaLabel": "Хлебные крошки"
   },

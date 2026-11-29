@@ -1,4 +1,39 @@
 {
+  "meta": {
+    "home": {
+      "title": "Fahrzeugsuche und Fahrzeugprüfung in Hamburg"
+    },
+    "about": {
+      "title": "Über uns"
+    },
+    "how": {
+      "title": "So funktioniert’s"
+    },
+    "cases": {
+      "title": "Cases"
+    },
+    "reviews": {
+      "title": "Kundenbewertungen"
+    },
+    "contacts": {
+      "title": "Kontakt"
+    },
+    "videoReports": {
+      "title": "Videoberichte"
+    },
+    "check": {
+      "title": "Fahrzeugprüfung vor dem Kauf"
+    },
+    "pick": {
+      "title": "Fahrzeugsuche schlüsselfertig"
+    },
+    "impressum": {
+      "title": "Impressum"
+    },
+    "datenschutz": {
+      "title": "Datenschutz"
+    }
+  },
   "breadcrumbs": {
     "ariaLabel": "Brotkrümelnavigation"
   },

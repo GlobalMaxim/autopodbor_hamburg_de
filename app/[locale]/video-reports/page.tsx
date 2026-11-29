@@ -8,8 +8,10 @@ import TopicsSection from '@/components/reports/TopicsSection';
 import { getAllReports, getTopics, hasPublishedReports } from '@/lib/reports';
 import PageContainer from '@/components/PageContainer';
 
-export async function generateMetadata(): Promise<Metadata> {
-  return { robots: { index: hasPublishedReports() } };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'meta' });
+  return { title: t('videoReports.title'), robots: { index: hasPublishedReports() } };
 }
 
 export default async function VideoReportsPage({ params }: { params: Promise<{ locale: string }> }) {

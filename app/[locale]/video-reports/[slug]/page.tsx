@@ -35,8 +35,7 @@ export async function generateMetadata({
   if (!report) return {};
 
   const t = await getTranslations({ locale, namespace: 'videoReports' });
-  const c = await getTranslations({ locale, namespace: 'common' });
-  const title = `${report.title}${t('metaSuffix')} | ${c('siteName')}`;
+  const title = `${report.title}${t('metaSuffix')}`;
 
   return {
     title,

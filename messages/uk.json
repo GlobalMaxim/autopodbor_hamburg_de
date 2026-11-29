@@ -1,4 +1,39 @@
 {
+  "meta": {
+    "home": {
+      "title": "Підбір і перевірка авто в Гамбурзі"
+    },
+    "about": {
+      "title": "Про нас"
+    },
+    "how": {
+      "title": "Як це працює"
+    },
+    "cases": {
+      "title": "Кейси"
+    },
+    "reviews": {
+      "title": "Відгуки клієнтів"
+    },
+    "contacts": {
+      "title": "Контакти"
+    },
+    "videoReports": {
+      "title": "Відеозвіти"
+    },
+    "check": {
+      "title": "Перевірка авто перед купівлею в Німеччині"
+    },
+    "pick": {
+      "title": "Підбір авто під ключ у Німеччині"
+    },
+    "impressum": {
+      "title": "Impressum"
+    },
+    "datenschutz": {
+      "title": "Datenschutz"
+    }
+  },
   "breadcrumbs": {
     "ariaLabel": "Навігація сторінкою"
   },

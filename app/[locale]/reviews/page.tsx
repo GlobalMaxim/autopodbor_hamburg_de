@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getReviewVideos } from '@/lib/reports';
 import { socials } from '@/lib/content';
@@ -5,6 +6,12 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import PageContainer from '@/components/PageContainer';
 import ReviewsHeader from '@/components/reviews/ReviewsHeader';
 import ReviewsVideos from '@/components/ReviewsVideos';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'meta' });
+  return { title: t('reviews.title') };
+}
 
 export default async function ReviewsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

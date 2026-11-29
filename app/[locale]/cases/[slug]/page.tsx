@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { cases } from '@/lib/content';
@@ -7,6 +8,12 @@ import PageContainer from '@/components/PageContainer';
 
 export function generateStaticParams() {
   return cases.map((c) => ({ slug: c.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const car = cases.find((c) => c.slug === slug);
+  return car ? { title: `${car.brand} ${car.model} ${car.year}` } : {};
 }
 
 export default async function CasePage({

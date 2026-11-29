@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import ServiceSteps, { type ServiceStep } from '@/components/ServiceSteps';
 import ServiceChecklist from '@/components/ServiceChecklist';
@@ -8,6 +9,12 @@ import PageContainer from '@/components/PageContainer';
 import PickRequestForm from '@/components/PickRequestForm';
 import JumpCard from '@/components/JumpCard';
 import { findReviewsAvatar } from '@/lib/reviewsAvatar';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'meta' });
+  return { title: t('pick.title') };
+}
 
 export default async function PickServicePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

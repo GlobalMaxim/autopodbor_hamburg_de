@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, setRequestLocale } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Inter, Manrope } from 'next/font/google';
 import { routing } from '@/i18n/routing';
@@ -16,12 +16,19 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export const metadata: Metadata = {
-  metadataBase: new URL('https://auto-podbor-hamburg.de'),
-  title: 'AutoPodbor Hamburg — Подбор и проверка авто в Гамбурге и всей Германии',
-  description:
-    'Проверка и диагностика, сопровождение сделки, номерные знаки, страховка, доставка. Видеоотчет по каждому авто.'
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'meta' });
+  const brand = 'AutoPodbor Hamburg';
+
+  return {
+    metadataBase: new URL('https://auto-podbor-hamburg.de'),
+    // default — для главной (template не действует на page.tsx того же сегмента), template — для вложенных страниц
+    title: { default: `${t('home.title')} | ${brand}`, template: `%s | ${brand}` },
+    description:
+      'Проверка и диагностика, сопровождение сделки, номерные знаки, страховка, доставка. Видеоотчет по каждому авто.'
+  };
+}
 
 export default async function LocaleLayout({
   children,

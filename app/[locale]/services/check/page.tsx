@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import ServiceSteps, { type ServiceStepIcon } from '@/components/ServiceSteps';
 import ServiceDetails from '@/components/ServiceDetails';
@@ -7,6 +8,12 @@ import AccentUnderline from '@/components/AccentUnderline';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import PageContainer from '@/components/PageContainer';
 import { findReviewsAvatar } from '@/lib/reviewsAvatar';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'meta' });
+  return { title: t('check.title') };
+}
 
 export default async function CheckServicePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

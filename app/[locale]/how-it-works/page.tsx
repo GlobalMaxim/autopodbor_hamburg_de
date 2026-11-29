@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HowItWorks from '@/components/HowItWorks';
 import HowItWorksChoice from '@/components/HowItWorksChoice';
@@ -5,6 +6,12 @@ import ReportShowcase from '@/components/ReportShowcase';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import PageContainer from '@/components/PageContainer';
 import { fetchReportTopics } from '@/lib/api';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'meta' });
+  return { title: t('how.title') };
+}
 
 export default async function HowItWorksPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

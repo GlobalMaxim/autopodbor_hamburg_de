@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { contactPhones, socials } from '@/lib/content';
 import BrandIcon from '@/components/BrandIcon';
@@ -10,6 +11,12 @@ const whatsappBtn =
   'flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[#E8F8EE] px-4 py-2.5 text-sm font-medium text-[#0F6B3A] transition-colors hover:bg-[#D4F2DF] md:flex-none';
 const telegramBtn =
   'flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[#E6F3FB] px-4 py-2.5 text-sm font-medium text-[#0B5F8F] transition-colors hover:bg-[#D2EAF8] md:flex-none';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'meta' });
+  return { title: t('contacts.title') };
+}
 
 export default async function ContactsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
