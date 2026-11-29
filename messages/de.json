@@ -39,6 +39,7 @@
   },
   "common": {
     "siteName": "AutoPodbor Hamburg",
+    "scrollTop": "Nach oben",
     "ctaDiscuss": "Beratung anfragen",
     "ctaCases": "Cases ansehen",
     "ctaReviews": "Alle Bewertungen",

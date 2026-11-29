@@ -7,6 +7,7 @@ import { routing } from '@/i18n/routing';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import RouteProgress from '@/components/RouteProgress';
+import ScrollTopButton from '@/components/ScrollTopButton';
 import '@/app/globals.css';
 
 const inter = Inter({ subsets: ['latin', 'cyrillic'], variable: '--font-inter' });
@@ -53,6 +54,7 @@ export default async function LocaleLayout({
               На десктопе шапка sticky и сама резервирует место в потоке, доп. отступ не нужен. */}
           <main className="pt-14 md:pt-0">{children}</main>
           <Footer />
+          <ScrollTopButton />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -39,6 +39,7 @@
   },
   "common": {
     "siteName": "AutoPodbor Hamburg",
+    "scrollTop": "Наверх",
     "ctaDiscuss": "Связаться с нами",
     "ctaCases": "Смотреть кейсы",
     "ctaReviews": "Все отзывы",
