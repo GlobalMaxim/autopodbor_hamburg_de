@@ -43,6 +43,7 @@
     "ctaDiscuss": "Связаться с нами",
     "ctaCases": "Смотреть кейсы",
     "ctaAllCases": "Смотреть все кейсы",
+    "ctaAllReports": "Смотреть все видеоотчёты",
     "prev": "Назад",
     "next": "Вперёд",
     "ctaReviews": "Все отзывы",
@@ -422,7 +423,12 @@
     "resultTitle": "Результат проверки",
     "negotiationTitle": "Торг",
     "verdictTitle": "Вердикт специалиста",
-    "otherTitle": "Другие кейсы"
+    "otherTitle": "Другие кейсы",
+    "reportsTitle": "Примеры видеоотчётов",
+    "viewLabel": "Вид",
+    "viewList": "Список",
+    "viewTile": "Плитка",
+    "shown": "Показано: {count, plural, one {# кейс} few {# кейса} many {# кейсов} other {# кейса}}"
   },
   "socials": {
     "title": "Есть вопросы?",

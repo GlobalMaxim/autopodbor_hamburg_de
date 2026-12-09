@@ -1,8 +1,8 @@
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import type { ReportCardData } from '@/lib/reports';
-import { formatPriceEur } from '@/lib/reports';
+import type { ReportCardData } from '@/lib/reports/types';
+import { formatPriceEur } from '@/lib/reports/types';
 import { CameraIcon, PlayIcon } from './icons';
 
 export default function ReportCard({ report }: { report: ReportCardData }) {
@@ -11,7 +11,7 @@ export default function ReportCard({ report }: { report: ReportCardData }) {
   return (
     <Link
       href={`/video-reports/${report.slug}`}
-      className="group overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.25)]"
+      className="group w-full overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.25)]"
     >
       <div className="relative aspect-[4/3] overflow-hidden">
         {report.cover ? (

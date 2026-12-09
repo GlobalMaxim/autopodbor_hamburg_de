@@ -4,25 +4,34 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import type { CaseCardData } from '@/lib/cases/types';
+import type { ReportCardData } from '@/lib/reports/types';
+import ReportCard from '@/components/reports/ReportCard';
 import CaseCard from './CaseCard';
 
 // лента кейсов: на телефоне — свайп с «выглядывающей» следующей карточкой и точками,
 // от md — сетка из 3 колонок. Используется на главной и на странице видеоотчётов.
 export default function CasesCarousel({
-  cases,
+  cases = [],
+  reports,
   limit = 3,
   variant = 'grid'
 }: {
-  cases: CaseCardData[];
+  cases?: CaseCardData[];
+  // если переданы видеоотчёты — лента показывает их карточки и ведёт на /video-reports
+  reports?: ReportCardData[];
   limit?: number;
-  // grid — на десктопе сетка из 3 колонок (главная); strip — лента компактных карточек на всех экранах
-  variant?: 'grid' | 'strip';
+  // grid — на десктопе сетка из 3 колонок (главная); strip — лента компактных карточек на всех экранах;
+  // wide — лента карточек обычного размера (как в сетке), с прокруткой на всех экранах (страница кейса)
+  variant?: 'grid' | 'strip' | 'wide';
 }) {
   const strip = variant === 'strip';
+  const scrolling = variant !== 'grid';
   const t = useTranslations('common');
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const items = cases.slice(0, limit);
+  const [overflowing, setOverflowing] = useState(true);
+  const items: { slug: string }[] = (reports ?? cases).slice(0, limit);
+  const allHref = reports ? '/video-reports' : '/cases';
 
   // индекс активного кейса по положению скролла: ближайшая карточка к левому краю ленты
   const onScroll = () => {
@@ -51,6 +60,17 @@ export default function CasesCarousel({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // стрелки нужны только если карточки не помещаются в ряд
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const measure = () => setOverflowing(el.scrollWidth > el.clientWidth + 1);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [items.length]);
+
   const scrollByPage = (dir: 1 | -1) => {
     const el = trackRef.current;
     if (!el) return;
@@ -67,8 +87,8 @@ export default function CasesCarousel({
         ref={trackRef}
         onScroll={onScroll}
         className={
-          strip
-            ? 'no-scrollbar -mx-5 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-pl-5 px-5 pb-3 pt-1 md:mx-0 md:scroll-pl-0 md:px-0'
+          scrolling
+            ? `no-scrollbar -mx-5 ${strip ? 'mt-5' : 'mt-6'} flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-pl-5 px-5 pb-3 pt-1 md:mx-0 md:scroll-pl-0 md:px-0`
             : 'no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-pl-5 px-5 pb-6 pt-1 md:mx-0 md:mt-10 md:grid md:snap-none md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0 md:pt-0'
         }
       >
@@ -76,18 +96,22 @@ export default function CasesCarousel({
           <div
             key={item.slug}
             className={`flex shrink-0 snap-start ${
-              strip ? 'basis-[68%] sm:basis-[240px] lg:basis-[260px]' : 'basis-[84%] md:shrink md:basis-auto'
+              strip
+                ? 'basis-[68%] sm:basis-[240px] lg:basis-[260px]'
+                : scrolling
+                  ? 'basis-[84%] sm:basis-[calc(50%-6px)] lg:basis-[calc(33.333%-8px)]'
+                  : 'basis-[84%] md:shrink md:basis-auto'
             }`}
           >
-            <CaseCard item={item} />
+            {reports ? <ReportCard report={item as ReportCardData} /> : <CaseCard item={item as CaseCardData} />}
           </div>
         ))}
         {/* хвостовой отступ, чтобы последняя карточка не прилипала к правому краю экрана */}
         <div aria-hidden className={`w-2 shrink-0 ${strip ? 'md:hidden' : 'md:hidden'}`} />
       </div>
 
-      <div className={`mt-1 flex items-center justify-between ${strip ? '' : 'md:hidden'}`}>
-        <div className={`flex items-center gap-1.5 ${strip ? 'md:hidden' : ''}`} aria-hidden>
+      <div className={`mt-1 flex items-center justify-between ${scrolling ? '' : 'md:hidden'}`}>
+        <div className={`flex items-center gap-1.5 ${scrolling ? 'md:hidden' : ''}`} aria-hidden>
           {items.map((item, i) => (
             <span
               key={item.slug}
@@ -97,7 +121,7 @@ export default function CasesCarousel({
             />
           ))}
         </div>
-        {strip && (
+        {scrolling && overflowing && (
           <div className="hidden items-center gap-2 md:flex">
             {([-1, 1] as const).map((dir) => (
               <button
@@ -123,8 +147,8 @@ export default function CasesCarousel({
             ))}
           </div>
         )}
-        <Link href="/cases" className="-mr-2 inline-flex min-h-11 items-center px-2 text-sm font-medium text-accent">
-          {t('ctaAllCases')} →
+        <Link href={allHref} className="-mr-2 ml-auto inline-flex min-h-11 items-center px-2 text-sm font-medium text-accent">
+          {reports ? t('ctaAllReports') : t('ctaAllCases')} →
         </Link>
       </div>
     </>

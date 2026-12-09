@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { getAllCases, hasPublishedCases } from '@/lib/cases';
-import CaseCard from '@/components/cases/CaseCard';
+import CasesGrid from '@/components/cases/CasesGrid';
+import CasesCarousel from '@/components/cases/CasesCarousel';
+import { getAllReports } from '@/lib/reports';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import PageContainer from '@/components/PageContainer';
 
@@ -18,7 +20,9 @@ export default async function CasesPage({ params }: { params: Promise<{ locale: 
 
   const t = await getTranslations('common');
   const c = await getTranslations('cases');
+  const vr = await getTranslations('videoReports');
   const items = getAllCases(locale as 'ru' | 'de' | 'uk');
+  const reports = getAllReports(locale as 'ru' | 'de' | 'uk');
 
   return (
     <PageContainer>
@@ -28,11 +32,7 @@ export default async function CasesPage({ params }: { params: Promise<{ locale: 
         <p className="mt-3 max-w-2xl text-muted">{c('intro')}</p>
 
         {items.length > 0 ? (
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((item) => (
-              <CaseCard key={item.slug} item={item} />
-            ))}
-          </div>
+          <CasesGrid items={items} />
         ) : (
           <div className="mt-10">
             <p className="max-w-2xl text-muted">{c('emptyTitle')}</p>
@@ -43,6 +43,17 @@ export default async function CasesPage({ params }: { params: Promise<{ locale: 
               {t('ctaDiscuss')}
             </Link>
           </div>
+        )}
+
+        {/* рекомендация: примеры видеоотчётов, оформлена так же, как кейсы на странице видеоотчётов */}
+        {items.length > 0 && reports.length > 0 && (
+          <section className="mt-16 border-t border-line pt-8" aria-labelledby="reports-strip-title">
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent">{vr('casesEyebrow')}</p>
+            <h2 id="reports-strip-title" className="mt-1 text-xl font-semibold tracking-tight">
+              {c('reportsTitle')}
+            </h2>
+            <CasesCarousel reports={reports} limit={reports.length} variant="strip" />
+          </section>
         )}
       </div>
     </PageContainer>

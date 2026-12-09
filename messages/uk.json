@@ -43,6 +43,7 @@
     "ctaDiscuss": "Обговорити підбір",
     "ctaCases": "Дивитися кейси",
     "ctaAllCases": "Дивитися всі кейси",
+    "ctaAllReports": "Дивитися всі відеозвіти",
     "prev": "Назад",
     "next": "Вперед",
     "ctaReviews": "Усі відгуки",
@@ -422,7 +423,12 @@
     "resultTitle": "Результат перевірки",
     "negotiationTitle": "Торг",
     "verdictTitle": "Висновок фахівця",
-    "otherTitle": "Інші кейси"
+    "otherTitle": "Інші кейси",
+    "reportsTitle": "Приклади відеозвітів",
+    "viewLabel": "Вигляд",
+    "viewList": "Список",
+    "viewTile": "Плитка",
+    "shown": "Показано: {count, plural, one {# кейс} few {# кейси} many {# кейсів} other {# кейсу}}"
   },
   "socials": {
     "title": "Є питання?",

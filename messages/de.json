@@ -43,6 +43,7 @@
     "ctaDiscuss": "Beratung anfragen",
     "ctaCases": "Cases ansehen",
     "ctaAllCases": "Alle Cases ansehen",
+    "ctaAllReports": "Alle Videoberichte ansehen",
     "prev": "Zurück",
     "next": "Weiter",
     "ctaReviews": "Alle Bewertungen",
@@ -434,7 +435,12 @@
     "resultTitle": "Prüfergebnis",
     "negotiationTitle": "Preisverhandlung",
     "verdictTitle": "Urteil des Experten",
-    "otherTitle": "Weitere Fälle"
+    "otherTitle": "Weitere Fälle",
+    "reportsTitle": "Beispiele für Videoberichte",
+    "viewLabel": "Ansicht",
+    "viewList": "Liste",
+    "viewTile": "Kacheln",
+    "shown": "Angezeigt: {count, plural, one {# Case} other {# Cases}}"
   },
   "socials": {
     "title": "Fragen?",

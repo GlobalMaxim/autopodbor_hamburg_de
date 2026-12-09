@@ -6,7 +6,7 @@ import { formatPriceEur } from '@/lib/reports/types';
 import VerdictBadge from '@/components/VerdictBadge';
 import { CameraIcon } from '@/components/reports/icons';
 
-export default function CaseCard({ item }: { item: CaseCardData }) {
+export default function CaseCard({ item, compact = false }: { item: CaseCardData; compact?: boolean }) {
   const t = useTranslations('cases');
 
   return (
@@ -21,7 +21,7 @@ export default function CaseCard({ item }: { item: CaseCardData }) {
             src={item.cover}
             alt={item.title}
             fill
-            sizes="(max-width: 768px) 84vw, 33vw"
+            sizes={compact ? '(max-width: 640px) 50vw, 25vw' : '(max-width: 768px) 84vw, 33vw'}
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
           />
         ) : (
@@ -30,23 +30,31 @@ export default function CaseCard({ item }: { item: CaseCardData }) {
           </div>
         )}
         {item.verdict && (
-          <div className="absolute left-3 top-3">
-            <VerdictBadge verdict={item.verdict} />
+          <div className={`absolute ${compact ? 'left-2 top-2' : 'left-3 top-3'}`}>
+            <VerdictBadge verdict={item.verdict} compact={compact} />
           </div>
         )}
         {item.photoCount > 0 && (
-          <div className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-paper/70 px-3 py-1.5 text-xs font-medium text-white">
+          <div
+            className={`absolute flex items-center gap-1.5 rounded-full bg-paper/70 font-medium text-white ${
+              compact ? 'bottom-2 left-2 px-2 py-1 text-[11px]' : 'bottom-3 left-3 px-3 py-1.5 text-xs'
+            }`}
+          >
             <CameraIcon className="h-3 w-3" />
             {t('cardBadge', { photos: item.photoCount })}
           </div>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <div className="text-lg font-semibold">{item.title}</div>
-        {item.subtitle && <div className="mt-1 text-sm text-muted">{item.subtitle}</div>}
+      <div className={`flex flex-1 flex-col ${compact ? 'p-3' : 'p-5'}`}>
+        <div className={compact ? 'line-clamp-2 text-sm font-semibold leading-snug' : 'text-lg font-semibold'}>
+          {item.title}
+        </div>
+        {!compact && item.subtitle && <div className="mt-1 text-sm text-muted">{item.subtitle}</div>}
         {item.priceEur && (
-          <div className="mt-auto pt-3 text-base font-semibold text-accent">{formatPriceEur(item.priceEur)}</div>
+          <div className={`mt-auto font-semibold text-accent ${compact ? 'pt-2 text-sm' : 'pt-3 text-base'}`}>
+            {formatPriceEur(item.priceEur)}
+          </div>
         )}
       </div>
     </Link>
