@@ -1,0 +1,31 @@
+{
+  "draft": false,
+  "title": "Mercedes-Benz GLS 450 4Matic AMG Line",
+  "year": 2026,
+  "priceEur": 142681,
+  "verdict": "good",
+  "subtitle": {
+    "ru": "Бензин · полный привод · 1 владелец · пробег 20 км",
+    "de": "Benzin · Allrad · 1 Vorbesitzer · 20 km",
+    "uk": "Бензин · повний привід · 1 власник · пробіг 20 км"
+  },
+  "result": {
+    "ru": "Автомобиль осмотрен для клиента.\nПо кузову буквально пара мелких царапин.\nПрисутствует запотевание передних фар.\nБез ДТП, косметически машина практически в идеальном состоянии.\nНареканий по технической части нет.",
+    "de": "Das Fahrzeug wurde für den Kunden begutachtet.\nAn der Karosserie sind nur ein paar kleine Kratzer.\nDie vorderen Scheinwerfer sind von innen beschlagen.\nUnfallfrei, kosmetisch ist das Fahrzeug praktisch im Idealzustand.\nTechnisch gibt es keine Beanstandungen.",
+    "uk": "Автомобіль оглянуто для клієнта.\nПо кузову буквально пара дрібних подряпин.\nПрисутнє запотівання передніх фар.\nБез ДТП, косметично машина практично в ідеальному стані.\nЗауважень щодо технічної частини немає."
+  },
+  "verdictText": {
+    "ru": "Автомобиль рекомендован к покупке.",
+    "de": "Das Fahrzeug ist zum Kauf zu empfehlen.",
+    "uk": "Автомобіль рекомендований до купівлі."
+  },
+  "specs": [
+    { "label": { "ru": "Первая регистрация", "de": "Erstzulassung", "uk": "Перша реєстрація" }, "value": "11/2026" },
+    { "label": { "ru": "Пробег", "de": "Kilometerstand", "uk": "Пробіг" }, "value": "20 км" },
+    { "label": { "ru": "Двигатель", "de": "Motor", "uk": "Двигун" }, "value": { "ru": "Бензин, 297 кВт (404 л.с.)", "de": "Benzin, 297 kW (404 PS)", "uk": "Бензин, 297 кВт (404 к.с.)" } },
+    { "label": { "ru": "Коробка передач", "de": "Getriebe", "uk": "Коробка передач" }, "value": { "ru": "Автомат", "de": "Automatik", "uk": "Автомат" } },
+    { "label": { "ru": "Привод", "de": "Antrieb", "uk": "Привід" }, "value": { "ru": "Полный (4Matic)", "de": "Allrad (4Matic)", "uk": "Повний (4Matic)" } },
+    { "label": { "ru": "Владельцев", "de": "Vorbesitzer", "uk": "Власників" }, "value": "1" },
+    { "label": { "ru": "Цена нетто (19 % НДС)", "de": "Nettopreis (19 % MwSt.)", "uk": "Ціна нетто (19 % ПДВ)" }, "value": "119 900 €" }
+  ]
+}
