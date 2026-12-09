@@ -42,6 +42,9 @@
     "scrollTop": "Nach oben",
     "ctaDiscuss": "Beratung anfragen",
     "ctaCases": "Cases ansehen",
+    "ctaAllCases": "Alle Cases ansehen",
+    "prev": "Zurück",
+    "next": "Weiter",
     "ctaReviews": "Alle Bewertungen",
     "more": "Mehr erfahren",
     "menuOpen": "Menü",
@@ -361,6 +364,7 @@
     "photoLabel": "Foto",
     "showMore": "Mehr anzeigen",
     "reportsTitle": "Fahrzeugberichte",
+    "casesEyebrow": "Aus unserer Praxis",
     "casesTitle": "Beispiele unserer Arbeit",
     "showAllVideos": "Alle {count} anzeigen"
   },

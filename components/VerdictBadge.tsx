@@ -1,35 +1,38 @@
-'use client';
-
 import { useTranslations } from 'next-intl';
 import type { Verdict } from '@/lib/content';
 
+// плашка вердикта поверх фото: полупрозрачная белая подложка, яркая рамка и жирный цветной текст
 const STYLES = {
-  good: 'border-good/30 bg-good/15 text-good',
-  warn: 'border-warn/30 bg-warn/15 text-warn',
-  bad: 'border-bad/30 bg-bad/15 text-bad'
+  good: 'border-good text-good',
+  warn: 'border-warn text-warn',
+  bad: 'border-accent text-accent'
 } as const;
 
-const DOT = {
-  good: 'bg-good',
-  warn: 'bg-warn',
-  bad: 'bg-bad'
-} as const;
+function Icon({ verdict }: { verdict: Verdict }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className="h-3.5 w-3.5 shrink-0"
+    >
+      {verdict === 'good' ? <path d="M20 6 9 17l-5-5" /> : verdict === 'bad' ? <path d="M18 6 6 18M6 6l12 12" /> : <path d="M12 7v6M12 17h.01" />}
+    </svg>
+  );
+}
 
 export default function VerdictBadge({ verdict }: { verdict: Verdict }) {
   const t = useTranslations('verdicts');
 
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold ${STYLES[verdict]}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border-2 bg-white/85 px-3 py-1 text-[13px] font-bold shadow-sm backdrop-blur-sm ${STYLES[verdict]}`}
     >
-      <span className="relative flex h-2 w-2">
-        <span
-          className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-50 ${DOT[verdict]}`}
-        />
-        <span
-          className={`relative inline-flex h-2 w-2 rounded-full ${DOT[verdict]}`}
-        />
-      </span>
+      <Icon verdict={verdict} />
       {t(verdict)}
     </span>
   );

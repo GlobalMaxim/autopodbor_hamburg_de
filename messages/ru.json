@@ -42,6 +42,9 @@
     "scrollTop": "Наверх",
     "ctaDiscuss": "Связаться с нами",
     "ctaCases": "Смотреть кейсы",
+    "ctaAllCases": "Смотреть все кейсы",
+    "prev": "Назад",
+    "next": "Вперёд",
     "ctaReviews": "Все отзывы",
     "more": "Подробнее",
     "menuOpen": "Меню",
@@ -361,6 +364,7 @@
     "photoLabel": "Фото",
     "showMore": "Показать ещё",
     "reportsTitle": "Отчёты по автомобилям",
+    "casesEyebrow": "Из нашей практики",
     "casesTitle": "Примеры выполненных работ",
     "showAllVideos": "Показать все {count}"
   },

@@ -26,7 +26,6 @@ export default async function VideoReportsPage({ params }: { params: Promise<{ l
   const reports = getAllReports(loc);
   const topics = getTopics(loc);
   const cases = getAllCases(loc);
-  const tCases = await getTranslations('cases');
 
   return (
     <PageContainer className="py-5">
@@ -61,16 +60,14 @@ export default async function VideoReportsPage({ params }: { params: Promise<{ l
           </div>
         )}
 
+        {/* рекомендация, а не основная часть: отделена линией, заголовок мельче, карточки компактные */}
         {cases.length > 0 && (
-          <section className="mt-16">
-            <div className="flex items-end justify-between gap-4">
-              <h2 className="text-2xl font-semibold tracking-tight">{t('casesTitle')}</h2>
-              <Link href="/cases" className="hidden whitespace-nowrap text-sm text-accent hover:underline md:block">
-                {tCommon('ctaCases')} →
-              </Link>
-            </div>
-            <p className="mt-3 max-w-2xl text-[#5b6166]">{tCases('intro')}</p>
-            <CasesCarousel cases={cases} />
+          <section className="mt-16 border-t border-line pt-8" aria-labelledby="cases-strip-title">
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent">{t('casesEyebrow')}</p>
+            <h2 id="cases-strip-title" className="mt-1 text-xl font-semibold tracking-tight">
+              {t('casesTitle')}
+            </h2>
+            <CasesCarousel cases={cases} limit={cases.length} variant="strip" />
           </section>
         )}
       </div>

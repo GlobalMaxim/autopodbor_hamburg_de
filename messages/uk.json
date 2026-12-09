@@ -42,6 +42,9 @@
     "scrollTop": "Вгору",
     "ctaDiscuss": "Обговорити підбір",
     "ctaCases": "Дивитися кейси",
+    "ctaAllCases": "Дивитися всі кейси",
+    "prev": "Назад",
+    "next": "Вперед",
     "ctaReviews": "Усі відгуки",
     "more": "Детальніше",
     "menuOpen": "Меню",
@@ -361,6 +364,7 @@
     "photoLabel": "Фото",
     "showMore": "Показати ще",
     "reportsTitle": "Звіти про автомобілі",
+    "casesEyebrow": "З нашої практики",
     "casesTitle": "Приклади виконаних робіт",
     "showAllVideos": "Показати всі {count}"
   },

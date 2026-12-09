@@ -30,7 +30,7 @@ export default function CaseCard({ item }: { item: CaseCardData }) {
           </div>
         )}
         {item.verdict && (
-          <div className="absolute left-3 top-3 rounded-full bg-white shadow-md">
+          <div className="absolute left-3 top-3">
             <VerdictBadge verdict={item.verdict} />
           </div>
         )}
