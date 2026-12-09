@@ -427,8 +427,7 @@
     "reportsTitle": "Примеры видеоотчётов",
     "viewLabel": "Вид",
     "viewList": "Список",
-    "viewTile": "Плитка",
-    "shown": "Показано: {count, plural, one {# кейс} few {# кейса} many {# кейсов} other {# кейса}}"
+    "viewTile": "Плитка"
   },
   "socials": {
     "title": "Есть вопросы?",

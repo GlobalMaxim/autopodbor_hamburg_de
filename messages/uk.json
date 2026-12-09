@@ -427,8 +427,7 @@
     "reportsTitle": "Приклади відеозвітів",
     "viewLabel": "Вигляд",
     "viewList": "Список",
-    "viewTile": "Плитка",
-    "shown": "Показано: {count, plural, one {# кейс} few {# кейси} many {# кейсів} other {# кейсу}}"
+    "viewTile": "Плитка"
   },
   "socials": {
     "title": "Є питання?",

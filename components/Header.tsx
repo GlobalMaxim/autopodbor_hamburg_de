@@ -66,8 +66,8 @@ export default function Header({ locale }: { locale: string }) {
   ];
 
   const exampleLinks = [
-    { href: '/cases', label: t('nav.cases') },
-    { href: '/video-reports', label: t('nav.videoReports') }
+    { href: '/video-reports', label: t('nav.videoReports') },
+    { href: '/cases', label: t('nav.cases') }
   ];
 
   const navAfterExamples = [{ href: '/contacts', label: t('nav.contacts') }];

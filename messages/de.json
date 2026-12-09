@@ -439,8 +439,7 @@
     "reportsTitle": "Beispiele für Videoberichte",
     "viewLabel": "Ansicht",
     "viewList": "Liste",
-    "viewTile": "Kacheln",
-    "shown": "Angezeigt: {count, plural, one {# Case} other {# Cases}}"
+    "viewTile": "Kacheln"
   },
   "socials": {
     "title": "Fragen?",

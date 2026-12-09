@@ -12,6 +12,7 @@ const STORAGE_KEY = 'cases-view';
 export default function CasesGrid({ items }: { items: CaseCardData[] }) {
   const t = useTranslations('cases');
   const [view, setView] = useState<View>('list');
+  const [phone, setPhone] = useState(false);
 
   useEffect(() => {
     try {
@@ -19,6 +20,15 @@ export default function CasesGrid({ items }: { items: CaseCardData[] }) {
     } catch {
       /* приватный режим: остаётся вид по умолчанию */
     }
+  }, []);
+
+  // переключатель нужен только на телефоне (<640px): на планшете и десктопе всегда крупные карточки
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639px)');
+    const update = () => setPhone(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
   }, []);
 
   const choose = (next: View) => {
@@ -30,7 +40,7 @@ export default function CasesGrid({ items }: { items: CaseCardData[] }) {
     }
   };
 
-  const tile = view === 'tile';
+  const tile = phone && view === 'tile';
 
   const pill = (value: View, label: string, icon: React.ReactNode) => {
     const active = view === value;
@@ -55,8 +65,7 @@ export default function CasesGrid({ items }: { items: CaseCardData[] }) {
 
   return (
     <>
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <p className="text-sm text-[#5b6166]">{t('shown', { count: items.length })}</p>
+      <div className="mt-8 sm:hidden">
         <div role="group" aria-label={t('viewLabel')} className="flex gap-2">
           {pill('list', t('viewList'), <><rect x="4" y="4" width="16" height="7" rx="1.5" /><rect x="4" y="13" width="16" height="7" rx="1.5" /></>)}
           {pill('tile', t('viewTile'), <><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></>)}
@@ -64,9 +73,9 @@ export default function CasesGrid({ items }: { items: CaseCardData[] }) {
       </div>
 
       <div
-        className={`mt-4 grid ${
+        className={`mt-4 sm:mt-10 grid ${
           tile
-            ? 'grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4'
+            ? 'grid-cols-2 gap-3'
             : 'grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'
         }`}
       >
