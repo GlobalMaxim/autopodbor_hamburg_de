@@ -27,7 +27,9 @@ npm run dev
 ```
 app/[locale]/            — страницы (лендинг, about, cases, guides, prices…)
 components/              — UI-компоненты
-lib/content.ts           — mock-данные (кейсы, соцсети, цены) до подключения backend/
+lib/content.ts           — mock-данные (соцсети, цены) до подключения backend/
+content/cases/           — кейсы (JSON), как добавить: content/cases/README.md
+content/reports/         — видеоотчёты (JSON), как добавить: content/reports/README.md
 i18n/                    — next-intl роутинг и middleware
 messages/                — словари RU / DE / UK
 backend/                 — Django + django-ninja: админка заказчика и API

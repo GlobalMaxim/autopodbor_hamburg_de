@@ -68,7 +68,18 @@ function ThumbStrip({
   );
 }
 
-export default function GalleryHeader({ photos, altBase }: { photos: string[]; altBase: string }) {
+export default function GalleryHeader({
+  photos,
+  altBase,
+  backHref = '/video-reports',
+  backAria
+}: {
+  photos: string[];
+  altBase: string;
+  // куда ведёт мобильная кнопка "назад" (для кейсов — /cases)
+  backHref?: string;
+  backAria?: string;
+}) {
   const t = useTranslations('videoReports');
   const { open } = usePhotoViewer();
   const [activeIndex, setActiveIndex] = useState(0);
@@ -91,8 +102,8 @@ export default function GalleryHeader({ photos, altBase }: { photos: string[]; a
       <div className="relative">
         {/* мобильные: круглая кнопка "назад" поверх галереи */}
         <Link
-          href="/video-reports"
-          aria-label={t('backAria')}
+          href={backHref}
+          aria-label={backAria ?? t('backAria')}
           className="absolute left-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-surface/90 text-paper shadow-lg transition-colors hover:bg-accent hover:text-white lg:hidden"
         >
           <ArrowLeftIcon />

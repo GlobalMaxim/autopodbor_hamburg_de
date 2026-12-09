@@ -26,7 +26,10 @@ export default function MobileMenu({
   const isActive = (href: string) => pathname === href;
   const isServicePage = pathname === '/services/check' || pathname === '/services/pick';
 
+  const isExamplesPage = pathname.startsWith('/cases') || pathname.startsWith('/video-reports');
+
   const [servicesOpen, setServicesOpen] = useState(isServicePage);
+  const [examplesOpen, setExamplesOpen] = useState(isExamplesPage);
   const [visible, setVisible] = useState(false);
   const [pendingHref, setPendingHref] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -64,6 +67,7 @@ export default function MobileMenu({
   useEffect(() => {
     if (open) {
       setServicesOpen(isServicePage);
+      setExamplesOpen(isExamplesPage);
       closeIntentRef.current = 'restore';
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -163,12 +167,26 @@ export default function MobileMenu({
   const instagramUrl = socials.find((c) => c.platform === 'instagram')?.url;
   const tiktokUrl = socials.find((c) => c.platform === 'tiktok')?.url;
 
-  const navAfterServices = [
+  const navBeforeExamples = [
     { href: '/how-it-works', label: t('nav.how') },
-    { href: '/reviews', label: t('nav.reviews') },
-    { href: '/video-reports', label: t('nav.videoReports') },
-    { href: '/contacts', label: t('nav.contacts') }
+    { href: '/reviews', label: t('nav.reviews') }
   ];
+  const exampleLinks = [
+    { href: '/cases', label: t('nav.cases') },
+    { href: '/video-reports', label: t('nav.videoReports') }
+  ];
+  const navAfterExamples = [{ href: '/contacts', label: t('nav.contacts') }];
+
+  const renderLink = (i: { href: string; label: string }) => (
+    <Link
+      key={i.href}
+      href={i.href}
+      onClick={() => handleNavClick(i.href)}
+      className={`${ITEM} ${isHighlighted(i.href) ? 'text-accent' : 'text-paper'}`}
+    >
+      {i.label}
+    </Link>
+  );
 
   return (
     <div
@@ -207,7 +225,11 @@ export default function MobileMenu({
           {t('nav.about')}
         </Link>
 
-        <button onClick={() => setServicesOpen((v) => !v)} className={`${ITEM} w-full gap-1.5 text-paper`}>
+        <button
+          onClick={() => setServicesOpen((v) => !v)}
+          aria-expanded={servicesOpen}
+          className={`${ITEM} w-full gap-1.5 text-paper`}
+        >
           {t('nav.services')}
           <svg
             viewBox="0 0 24 24"
@@ -251,16 +273,44 @@ export default function MobileMenu({
           </div>
         )}
 
-        {navAfterServices.map((i) => (
-          <Link
-            key={i.href}
-            href={i.href}
-            onClick={() => handleNavClick(i.href)}
-            className={`${ITEM} ${isHighlighted(i.href) ? 'text-accent' : 'text-paper'}`}
+        {navBeforeExamples.map(renderLink)}
+
+        <button
+          onClick={() => setExamplesOpen((v) => !v)}
+          aria-expanded={examplesOpen}
+          className={`${ITEM} w-full gap-1.5 text-paper`}
+        >
+          {t('nav.examples')}
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={`h-4 w-4 shrink-0 transition-transform duration-200 ${examplesOpen ? 'rotate-180' : ''}`}
           >
-            {i.label}
-          </Link>
-        ))}
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        {examplesOpen && (
+          <div className="flex flex-col items-center border-b border-line py-1">
+            {exampleLinks.map((el) => (
+              <Link
+                key={el.href}
+                href={el.href}
+                onClick={() => handleNavClick(el.href)}
+                className={`py-2 text-center text-[15px] transition-colors hover:text-accent ${
+                  isHighlighted(el.href) ? 'text-accent' : 'text-muted'
+                }`}
+              >
+                {el.label}
+              </Link>
+            ))}
+          </div>
+        )}
+
+        {navAfterExamples.map(renderLink)}
       </nav>
 
       <div className="mobile-menu-bottom shrink-0 px-5">

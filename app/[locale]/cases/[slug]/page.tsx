@@ -1,76 +1,110 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { cases } from '@/lib/content';
-import VerdictBadge from '@/components/VerdictBadge';
+import { getAllCases, getAllCaseSlugs, getCase } from '@/lib/cases';
+import { formatPriceEur } from '@/lib/reports/types';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import PageContainer from '@/components/PageContainer';
+import PhotoViewerProvider from '@/components/reports/PhotoViewerProvider';
+import GalleryHeader from '@/components/reports/GalleryHeader';
+import SpecsGrid from '@/components/reports/SpecsGrid';
+import ReportCta from '@/components/reports/ReportCta';
+import CaseReportCard from '@/components/cases/CaseReportCard';
+import CaseVerdictCard from '@/components/cases/CaseVerdictCard';
+import CaseVerdictLabel from '@/components/cases/CaseVerdictLabel';
+import OtherCases from '@/components/cases/OtherCases';
+
+const DATE_LOCALE: Record<string, string> = { ru: 'ru-RU', de: 'de-DE', uk: 'uk-UA' };
+
+function formatInspectedDate(iso: string, locale: string): string {
+  return new Intl.DateTimeFormat(DATE_LOCALE[locale] ?? 'ru-RU', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  }).format(new Date(iso));
+}
 
 export function generateStaticParams() {
-  return cases.map((c) => ({ slug: c.slug }));
+  return getAllCaseSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
-  const car = cases.find((c) => c.slug === slug);
-  return car ? { title: `${car.brand} ${car.model} ${car.year}` } : {};
-}
-
-export default async function CasePage({
+export async function generateMetadata({
   params
 }: {
   params: Promise<{ locale: string; slug: string }>;
-}) {
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const item = getCase(slug, locale as 'ru' | 'de' | 'uk');
+  if (!item) return {};
+
+  return {
+    title: item.title,
+    description: item.subtitle ?? item.verdictText,
+    openGraph: item.cover ? { images: [item.cover] } : undefined,
+    robots: item.draft ? { index: false } : undefined
+  };
+}
+
+export default async function CasePage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
+  const loc = locale as 'ru' | 'de' | 'uk';
 
-  const car = cases.find((c) => c.slug === slug);
-  if (!car) notFound();
+  const item = getCase(slug, loc);
+  if (!item) notFound();
 
-  const t = await getTranslations('common');
-
-  const sections: Array<[string, string]> = [
-    ['Задача клиента', car.task],
-    ['Что обнаружили', car.findings],
-    ['Решение специалиста', car.decision],
-    ['Итог', car.result]
-  ];
+  const t = await getTranslations('cases');
+  const tCommon = await getTranslations('common');
+  const other = getAllCases(loc)
+    .filter((c) => c.slug !== slug)
+    .slice(0, 3);
 
   return (
-    <PageContainer>
-      <div className="max-w-4xl">
-        <Breadcrumbs
-          items={[
-            { label: t('nav.cases'), href: '/cases' },
-            { label: `${car.brand} ${car.model}` }
-          ]}
-        />
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <h1 className="text-4xl font-semibold tracking-tight">
-            {car.brand} {car.model}
-          </h1>
-          <VerdictBadge verdict={car.verdict} />
+    <PhotoViewerProvider>
+      <PageContainer className="py-8 md:py-12">
+        <Breadcrumbs items={[{ label: tCommon('nav.cases'), href: '/cases' }, { label: item.title }]} />
+        <GalleryHeader photos={item.galleryPhotos} altBase={item.title} backHref="/cases" backAria={t('backAria')} />
+
+        <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+          <div>
+            {item.inspectedAt && (
+              <span className="inline-flex items-center rounded-full bg-surface-2 px-3 py-1 text-xs font-medium text-muted">
+                {t('inspectedOn', { date: formatInspectedDate(item.inspectedAt, locale) })}
+              </span>
+            )}
+            <h1 className="mt-3 text-[30px] font-bold tracking-tight md:text-[44px]">{item.title}</h1>
+            {item.verdict && (
+              <div className="mt-4">
+                <CaseVerdictLabel verdict={item.verdict} />
+              </div>
+            )}
+            {item.subtitle && <p className="mt-3 text-muted">{item.subtitle}</p>}
+          </div>
+
+          {item.priceEur && (
+            <div className="shrink-0 md:text-right">
+              <div className="text-sm text-muted">{t('priceLabel')}</div>
+              <div className="text-2xl font-bold text-accent">{formatPriceEur(item.priceEur)}</div>
+            </div>
+          )}
         </div>
 
-        <div className="mt-2 text-muted">
-          {car.year} · {car.mileage.toLocaleString('ru-RU')} км · {car.engine} ·{' '}
-          {car.transmission} · € {car.price.toLocaleString('ru-RU')}
+        <SpecsGrid specs={item.specs} />
+
+        <div className="mt-8 flex flex-col gap-5">
+          <CaseReportCard
+            sections={[
+              { title: t('resultTitle'), text: item.result },
+              { title: t('negotiationTitle'), text: item.negotiation }
+            ]}
+          />
+          <CaseVerdictCard verdict={item.verdict} text={item.verdictText} />
         </div>
 
-        <div className="mt-10 space-y-8">
-          {sections.map(([head, body]) => (
-            <section
-              key={head}
-              className="rounded-2xl border border-line bg-surface p-6"
-            >
-              <h2 className="text-sm font-semibold uppercase tracking-widest text-accent">
-                {head}
-              </h2>
-              <p className="mt-3 text-muted">{body}</p>
-            </section>
-          ))}
-        </div>
-      </div>
-    </PageContainer>
+        <ReportCta service="check" />
+
+        <OtherCases cases={other} />
+      </PageContainer>
+    </PhotoViewerProvider>
   );
 }

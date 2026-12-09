@@ -1,0 +1,33 @@
+{
+  "draft": true,
+  "title": "BMW 318i G20",
+  "year": 2023,
+  "priceEur": 27990, 
+  "order": 3,
+  "verdict": "good",
+  "subtitle": {
+    "ru": "2.0 бензин",
+    "de": "2.0 Benzin",
+    "uk": "2.0 бензин"
+  },
+  "result": {
+    "ru": "Глубокие царапины и ссадины на обоих бамперах: дилер о них не сообщал, на фотографиях в объявлении их не видно.\nВсе дефекты зафиксированы на фото и в видеоотчёте для клиента.\nПо результатам осмотра и диагностики в техническом плане автомобиль в полном порядке.",
+    "de": "Tiefe Kratzer und Schrammen an beiden Stoßfängern: Der Händler hatte sie nicht angegeben, auf den Fotos in der Anzeige sind sie nicht zu sehen.\nAlle Mängel sind für den Kunden in Fotos und im Videobericht dokumentiert.\nNach Besichtigung und Diagnose ist das Fahrzeug technisch in einwandfreiem Zustand.",
+    "uk": "Глибокі подряпини та садна на обох бамперах: дилер про них не повідомляв, на фотографіях в оголошенні їх не видно.\nУсі дефекти зафіксовано на фото та у відеозвіті для клієнта.\nЗа результатами огляду та діагностики в технічному плані автомобіль у повному порядку."
+  },
+  "negotiation": {
+    "ru": "Выявленные косметические дефекты по бамперам стали весомым аргументом в переговорах с менеджером. Удалось хорошо поторговаться и значительно снизить итоговую цену покупки.",
+    "de": "Die festgestellten kosmetischen Mängel an den Stoßfängern waren ein gewichtiges Argument in den Verhandlungen mit dem Verkäufer. Es gelang, den Kaufpreis deutlich zu senken.",
+    "uk": "Виявлені косметичні дефекти бамперів стали вагомим аргументом у переговорах з менеджером. Вдалося добре поторгуватися та значно знизити підсумкову ціну покупки."
+  },
+  "verdictText": {
+    "ru": "В техническом плане автомобиль в полном порядке, рекомендован к покупке",
+    "de": "Technisch ist das Fahrzeug in einwandfreiem Zustand und wird zum Kauf empfohlen",
+    "uk": "У технічному плані автомобіль у повному порядку, рекомендований до купівлі"
+  },
+  "specs": [
+    { "label": { "ru": "Год", "de": "Baujahr", "uk": "Рік" }, "value": "2023" },
+    { "label": { "ru": "Кузов", "de": "Karosserie", "uk": "Кузов" }, "value": "G20" },
+    { "label": { "ru": "Двигатель", "de": "Motor", "uk": "Двигун" }, "value": { "ru": "2.0 бензин, 156 л.с. (115 кВт)", "de": "2.0 Benzin, 156 PS (115 kW)", "uk": "2.0 бензин, 156 к.с. (115 кВт)" } }
+  ]
+}

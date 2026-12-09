@@ -56,7 +56,8 @@
       "contacts": "Kontakt",
       "prices": "Preise",
       "videoReports": "Videoberichte",
-      "allServices": "Alle Leistungen"
+      "allServices": "Alle Leistungen",
+      "examples": "Beispiele"
     }
   },
   "hero": {
@@ -81,6 +82,8 @@
     ],
     "jumpText": "Schreiben Sie uns – wir berechnen",
     "jumpAccent": "Ihren persönlichen Preis",
+    "expandAll": "Alle öffnen",
+    "collapseAll": "Alle schließen",
     "extraLabel": "Zusätzlich",
     "extraTitle": "Prüfung der Wartungshistorie bei offiziellen Vertragswerkstätten",
     "extraPrice": "+25 €",
@@ -357,7 +360,9 @@
     "tabPhotos": "Fotos",
     "photoLabel": "Foto",
     "showMore": "Mehr anzeigen",
-    "reportsTitle": "Fahrzeugberichte"
+    "reportsTitle": "Fahrzeugberichte",
+    "casesTitle": "Beispiele unserer Arbeit",
+    "showAllVideos": "Alle {count} anzeigen"
   },
   "verdicts": {
     "good": "Empfohlen",
@@ -416,7 +421,16 @@
     "empty": "Kundenbewertungen erscheinen hier in Kürze."
   },
   "cases": {
-    "intro": "Reale Fahrzeuge, die wir geprüft haben — auch solche, von deren Kauf wir abgeraten haben."
+    "intro": "Reale Fahrzeuge, die wir geprüft haben — auch solche, von deren Kauf wir abgeraten haben.",
+    "emptyTitle": "Bald finden Sie hier Fälle aus echten Fahrzeugprüfungen.",
+    "cardBadge": "{photos} Fotos",
+    "backAria": "Zurück zu den Fällen",
+    "inspectedOn": "Besichtigung: {date}",
+    "priceLabel": "Inseratspreis",
+    "resultTitle": "Prüfergebnis",
+    "negotiationTitle": "Preisverhandlung",
+    "verdictTitle": "Urteil des Experten",
+    "otherTitle": "Weitere Fälle"
   },
   "socials": {
     "title": "Fragen?",

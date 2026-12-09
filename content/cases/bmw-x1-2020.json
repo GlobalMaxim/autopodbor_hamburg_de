@@ -1,0 +1,90 @@
+{
+  "draft": false,
+  "title": "BMW X1 xDrive 25d xLine",
+  "year": 2020,
+  "priceEur": 24980,
+  "order": 1,
+  "verdict": "good",
+  "subtitle": {
+    "ru": "2.0 дизель · полный привод · официальный дилер",
+    "de": "2.0 Diesel · Allrad · Vertragshändler",
+    "uk": "2.0 дизель · повний привід · офіційний дилер"
+  },
+  "result": {
+    "ru": "Автомобиль осмотрен для клиента.\nПо технической части машина в полном порядке: никаких нюансов и нареканий не выявлено.\nКузов полностью в родном окрасе, но присутствуют мелкие царапины и притёртости.",
+    "de": "Das Fahrzeug wurde für den Kunden besichtigt.\nTechnisch ist es in einwandfreiem Zustand: Es wurden keine Mängel oder Beanstandungen festgestellt.\nDie Karosserie ist komplett im Originallack, weist aber kleine Kratzer und Scheuerstellen auf.",
+    "uk": "Автомобіль оглянуто для клієнта.\nЗ технічного боку машина в повному порядку: жодних нюансів і зауважень не виявлено.\nКузов повністю в рідному фарбуванні, але є дрібні подряпини та потертості."
+  },
+  "negotiation": {
+    "ru": "На основании этих косметических недочётов провели аргументированный торг и снизили цену покупки.",
+    "de": "Aufgrund dieser kosmetischen Mängel wurde sachlich verhandelt und der Kaufpreis gesenkt.",
+    "uk": "На підставі цих косметичних недоліків провели аргументований торг і знизили ціну покупки."
+  },
+  "verdictText": {
+    "ru": "По техническому состоянию автомобиль полностью рекомендован клиенту к покупке",
+    "de": "Technisch ist das Fahrzeug dem Kunden uneingeschränkt zum Kauf zu empfehlen",
+    "uk": "За технічним станом автомобіль повністю рекомендований клієнту до купівлі"
+  },
+  "specs": [
+    {
+      "label": {
+        "ru": "Первая регистрация",
+        "de": "Erstzulassung",
+        "uk": "Перша реєстрація"
+      },
+      "value": "02/2020"
+    },
+    {
+      "label": {
+        "ru": "Пробег",
+        "de": "Kilometerstand",
+        "uk": "Пробіг"
+      },
+      "value": "55 500 км"
+    },
+    {
+      "label": {
+        "ru": "Двигатель",
+        "de": "Motor",
+        "uk": "Двигун"
+      },
+      "value": {
+        "ru": "2.0 дизель, 170 кВт (231 л.с.)",
+        "de": "2.0 Diesel, 170 kW (231 PS)",
+        "uk": "2.0 дизель, 170 кВт (231 к.с.)"
+      }
+    },
+    {
+      "label": {
+        "ru": "Коробка передач",
+        "de": "Getriebe",
+        "uk": "Коробка передач"
+      },
+      "value": {
+        "ru": "Автомат",
+        "de": "Automatik",
+        "uk": "Автомат"
+      }
+    },
+    {
+      "label": {
+        "ru": "Привод",
+        "de": "Antrieb",
+        "uk": "Привід"
+      },
+      "value": {
+        "ru": "Полный (xDrive)",
+        "de": "Allrad (xDrive)",
+        "uk": "Повний (xDrive)"
+      }
+    },
+    {
+      "label": {
+        "ru": "Владельцев",
+        "de": "Vorbesitzer",
+        "uk": "Власників"
+      },
+      "value": "1"
+    }
+  ]
+}

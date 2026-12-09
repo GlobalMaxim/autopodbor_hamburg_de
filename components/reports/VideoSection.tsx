@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { ReportDetailVideo, ReportVideoGroup } from '@/lib/reports/types';
 import { isVideoStub } from '@/lib/reports/bunny';
-import VideoCard, { VIDEO_GRID } from './VideoCard';
+import VideoCard from './VideoCard';
+import CollapsibleVideoGrid from './CollapsibleVideoGrid';
 import VideoModal from './VideoModal';
 
 export default function VideoSection({ videoGroups }: { videoGroups: ReportVideoGroup[] }) {
@@ -66,8 +67,11 @@ export default function VideoSection({ videoGroups }: { videoGroups: ReportVideo
               </div>
             )}
 
-            <div className={VIDEO_GRID}>
-              {group.videos.map((v) => (
+            {/* при выбранном чипе показываем все видео группы, в режиме «Все» — одну строку и кнопку */}
+            <CollapsibleVideoGrid
+              items={group.videos}
+              collapsible={filter === 'all'}
+              renderItem={(v) => (
                 <VideoCard
                   key={v.id || v.title}
                   video={{
@@ -84,8 +88,8 @@ export default function VideoSection({ videoGroups }: { videoGroups: ReportVideo
                     ) : undefined
                   }
                 />
-              ))}
-            </div>
+              )}
+            />
           </div>
         ))}
       </div>

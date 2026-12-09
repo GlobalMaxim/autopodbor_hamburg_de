@@ -1,0 +1,27 @@
+{
+  "draft": false,
+  "title": "Volvo XC40",
+  "year": 2020,
+  "order": 2,
+  "priceEur": 20500,
+  "verdict": "bad",
+  "subtitle": {
+    "ru": "2.0 дизель · полный привод",
+    "de": "2.0 Diesel · Allrad",
+    "uk": "2.0 дизель · повний привід"
+  },
+  "result": {
+    "ru": "Повреждения по кузову, которых не было в объявлении.\nОшибка по выпускному клапану турбонагнетателя: остаётся после тест-драйва и не удаляется.\nОшибки по датчику NOx: не критично, но требует внимания.\nОшибок на приборной панели нет ни одной.",
+    "de": "Karosserieschäden, die in der Anzeige nicht erwähnt waren.\nFehler am Wastegate des Turboladers: bleibt nach der Probefahrt bestehen und lässt sich nicht löschen.\nFehler am NOx-Sensor: nicht kritisch, sollte aber beachtet werden.\nIm Kombiinstrument sind keine Fehlermeldungen vorhanden.",
+    "uk": "Пошкодження кузова, яких не було в оголошенні.\nПомилка по випускному клапану турбонагнітача: залишається після тест-драйву і не видаляється.\nПомилки по датчику NOx: не критично, але потребує уваги.\nПомилок на приладовій панелі немає жодної."
+  },
+  "verdictText": {
+    "ru": "Автомобиль не рекомендован к покупке",
+    "de": "Das Fahrzeug wird nicht zum Kauf empfohlen",
+    "uk": "Автомобіль не рекомендований до купівлі"
+  },
+  "specs": [
+    { "label": { "ru": "Год", "de": "Baujahr", "uk": "Рік" }, "value": "2020" },
+    { "label": { "ru": "Пробег", "de": "Kilometerstand", "uk": "Пробіг" }, "value": "109 000 км" }
+  ]
+}

@@ -4,6 +4,7 @@
 Берёт оригиналы из inbox/<slug>/ и кладёт готовые WebP в public/reports/<slug>/.
 
     python3 scripts/photos.py bmw-x5-2021
+    python3 scripts/photos.py bmw-x1-2020 --cases   # фото кейса: public/cases/, inbox/cases/
 
 Структура inbox/<slug>/ повторяет public/reports/<slug>/:
     cover.jpg            обложка для списка отчётов (режется до 4:3, 900 px)
@@ -82,7 +83,7 @@ def process_cover(src: Path, dst_dir: Path) -> bool:
     return True
 
 
-def write_manifest(slug: str, dst: Path) -> None:
+def write_manifest(slug: str, dst: Path, manifests: Path) -> None:
     """content/photos/<slug>.json — сколько фото лежит в хранилище; сайт строит из этого адреса."""
 
     def count(folder: str) -> int:
@@ -90,22 +91,27 @@ def write_manifest(slug: str, dst: Path) -> None:
         return len([f for f in d.glob("*.webp") if not f.stem.endswith("-thumb")]) if d.is_dir() else 0
 
     manifest = {"cover": (dst / "cover.webp").exists(), "main": count("main"), "common": count("common")}
-    MANIFESTS.mkdir(parents=True, exist_ok=True)
-    (MANIFESTS / f"{slug}.json").write_text(json.dumps(manifest, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"список: content/photos/{slug}.json → {manifest}")
+    manifests.mkdir(parents=True, exist_ok=True)
+    (manifests / f"{slug}.json").write_text(json.dumps(manifest, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"список: {(manifests / f'{slug}.json').relative_to(ROOT)} → {manifest}")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("slug", help="имя папки в inbox/, например bmw-x5-2021")
-    slug = parser.parse_args().slug
+    parser.add_argument("--cases", action="store_true", help="фото кейса, а не видеоотчёта")
+    args = parser.parse_args()
+    slug = args.slug
+    inbox = INBOX / "cases" if args.cases else INBOX
+    out = ROOT / "public" / "cases" if args.cases else OUT
+    manifests = MANIFESTS / "cases" if args.cases else MANIFESTS
 
-    src = INBOX / slug
+    src = inbox / slug
     if not src.is_dir():
         print(f"Нет папки {src.relative_to(ROOT)}. Положи туда оригиналы.", file=sys.stderr)
         return 1
 
-    dst = OUT / slug
+    dst = out / slug
     dst.mkdir(parents=True, exist_ok=True)
 
     total = 0
@@ -121,7 +127,7 @@ def main() -> int:
         print(f"{sub.name}: {n} фото")
         total += n
 
-    write_manifest(slug, dst)
+    write_manifest(slug, dst, manifests)
     print(f"Готово: {total} файлов в {dst.relative_to(ROOT)}")
     return 0
 

@@ -60,12 +60,17 @@ export default function Header({ locale }: { locale: string }) {
     { href: '/services/pick', label: s('pick.title') }
   ];
 
-  const navAfterServices = [
+  const navBeforeExamples = [
     { href: '/how-it-works', label: t('nav.how') },
-    { href: '/reviews', label: t('nav.reviews') },
-    { href: '/video-reports', label: t('nav.videoReports') },
-    { href: '/contacts', label: t('nav.contacts') }
+    { href: '/reviews', label: t('nav.reviews') }
   ];
+
+  const exampleLinks = [
+    { href: '/cases', label: t('nav.cases') },
+    { href: '/video-reports', label: t('nav.videoReports') }
+  ];
+
+  const navAfterExamples = [{ href: '/contacts', label: t('nav.contacts') }];
 
   return (
     <header className={headerClass}>
@@ -110,12 +115,12 @@ export default function Header({ locale }: { locale: string }) {
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180"
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
               >
                 <path d="m6 9 6 6 6-6" />
               </svg>
             </button>
-            <div className="invisible absolute left-0 top-full w-72 translate-y-1 rounded-xl border border-line bg-ink p-2 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+            <div className="invisible absolute left-0 top-full w-72 translate-y-1 rounded-xl border border-line bg-ink p-2 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
               <Link
                 href="/#services"
                 className="block rounded-lg px-4 py-3 text-sm font-medium transition-colors hover:bg-surface-2 hover:text-accent"
@@ -135,7 +140,41 @@ export default function Header({ locale }: { locale: string }) {
             </div>
           </div>
 
-          {navAfterServices.map((i) => (
+          {navBeforeExamples.map((i) => (
+            <Link key={i.href} href={i.href} className="whitespace-nowrap transition-colors hover:text-accent">
+              {i.label}
+            </Link>
+          ))}
+
+          <div className="group relative flex items-center">
+            <button className="flex items-center gap-1 whitespace-nowrap transition-colors hover:text-accent">
+              {t('nav.examples')}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div className="invisible absolute left-0 top-full w-56 translate-y-1 rounded-xl border border-line bg-ink p-2 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+              {exampleLinks.map((el) => (
+                <Link
+                  key={el.href}
+                  href={el.href}
+                  className="block rounded-lg px-4 py-3 text-sm font-medium transition-colors hover:bg-surface-2 hover:text-accent"
+                >
+                  {el.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {navAfterExamples.map((i) => (
             <Link key={i.href} href={i.href} className="whitespace-nowrap transition-colors hover:text-accent">
               {i.label}
             </Link>

@@ -7,6 +7,8 @@ import ReportCard from '@/components/reports/ReportCard';
 import TopicsSection from '@/components/reports/TopicsSection';
 import { getAllReports, getTopics, hasPublishedReports } from '@/lib/reports';
 import PageContainer from '@/components/PageContainer';
+import CasesCarousel from '@/components/cases/CasesCarousel';
+import { getAllCases } from '@/lib/cases';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -23,6 +25,8 @@ export default async function VideoReportsPage({ params }: { params: Promise<{ l
   const tCommon = await getTranslations('common');
   const reports = getAllReports(loc);
   const topics = getTopics(loc);
+  const cases = getAllCases(loc);
+  const tCases = await getTranslations('cases');
 
   return (
     <PageContainer className="py-5">
@@ -55,6 +59,19 @@ export default async function VideoReportsPage({ params }: { params: Promise<{ l
               </Link>
             </div>
           </div>
+        )}
+
+        {cases.length > 0 && (
+          <section className="mt-16">
+            <div className="flex items-end justify-between gap-4">
+              <h2 className="text-2xl font-semibold tracking-tight">{t('casesTitle')}</h2>
+              <Link href="/cases" className="hidden whitespace-nowrap text-sm text-accent hover:underline md:block">
+                {tCommon('ctaCases')} →
+              </Link>
+            </div>
+            <p className="mt-3 max-w-2xl text-[#5b6166]">{tCases('intro')}</p>
+            <CasesCarousel cases={cases} />
+          </section>
         )}
       </div>
     </PageContainer>

@@ -1,0 +1,28 @@
+{
+  "draft": false,
+  "title": "BMW 520 xDrive",
+  "year": 2026,
+  "priceEur": 56500,
+  "verdict": "good",
+  "subtitle": {
+    "ru": "2.0 дизель · полный привод · официальный дилер",
+    "de": "2.0 Diesel · Allrad · Vertragshändler",
+    "uk": "2.0 дизель · повний привід · офіційний дилер"
+  },
+  "result": {
+    "ru": "Родной бампер снимался и перекрашивался.\nВ целом автомобиль полностью в родной краске.\nПо кузову небольшие нюансы в виде царапин.\nНекритические ошибки электронного характера.",
+    "de": "Die originale Stoßstange wurde abgenommen und neu lackiert.\nInsgesamt ist das Fahrzeug komplett im Originallack.\nAn der Karosserie gibt es kleine Mängel in Form von Kratzern.\nNicht kritische Elektronikfehler.",
+    "uk": "Рідний бампер знімався і перефарбовувався.\nЗагалом автомобіль повністю в рідній фарбі.\nПо кузову невеликі нюанси у вигляді подряпин.\nНекритичні помилки електронного характеру."
+  },
+  "verdictText": {
+    "ru": "По техническому состоянию автомобиль полностью рекомендован клиенту к покупке.",
+    "de": "Technisch ist das Fahrzeug dem Kunden uneingeschränkt zum Kauf zu empfehlen.",
+    "uk": "За технічним станом автомобіль повністю рекомендований клієнту до купівлі."
+  },
+  "specs": [
+    { "label": { "ru": "Год", "de": "Baujahr", "uk": "Рік" }, "value": "2026" },
+    { "label": { "ru": "Пробег", "de": "Kilometerstand", "uk": "Пробіг" }, "value": "5 200 км" },
+    { "label": { "ru": "Двигатель", "de": "Motor", "uk": "Двигун" }, "value": { "ru": "2.0 дизель, 190 л.с.", "de": "2.0 Diesel, 190 PS", "uk": "2.0 дизель, 190 к.с." } },
+    { "label": { "ru": "Привод", "de": "Antrieb", "uk": "Привід" }, "value": { "ru": "Полный (xDrive)", "de": "Allrad (xDrive)", "uk": "Повний (xDrive)" } }
+  ]
+}
