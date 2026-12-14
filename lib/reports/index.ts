@@ -611,46 +611,6 @@ function buildTopicItems(topic: TopicConfig, sortedReports: RawReport[], locale:
   return items;
 }
 
-const ALL_VIDEOS_TOPIC_ID = 'all';
-const ALL_VIDEOS_TITLE = {
-  ru: 'Все видеоотчёты',
-  de: 'Alle Videoberichte',
-  uk: 'Усі відеозвіти'
-};
-const ALL_VIDEOS_DESCRIPTION = {
-  ru: 'Все видео со всех проверенных автомобилей — по машинам, одно за другим.',
-  de: 'Alle Videos aller geprüften Fahrzeuge — nach Fahrzeug geordnet.',
-  uk: 'Усі відео з усіх перевірених автомобілів — по машинах, одне за одним.'
-};
-
-// папка "Все видеоотчёты": видео всех машин подряд, машины — от новых к старым, внутри машины — по порядку отчёта
-function buildAllVideosItems(sortedReports: RawReport[], locale: Locale): TopicItem[] {
-  const items: TopicItem[] = [];
-  for (const report of sortedReports) {
-    const carTitle = report.data.title;
-    const carYear = reportYear(report.data);
-    const { videos } = buildReportVideos(report.data, report.id, locale);
-    videos.forEach((v, i) => {
-      items.push({
-        type: 'video',
-        key: `${ALL_VIDEOS_TOPIC_ID}:${report.id}:video:${i}`,
-        reportSlug: report.slug,
-        carTitle,
-        carYear,
-        title: v.title,
-        durationSec: v.durationSec,
-        provider: v.provider,
-        videoId: v.id,
-        poster: v.poster,
-        portrait: v.portrait,
-        // сквозной номер внутри машины: номера из групп (lkp-1, scanner-1) тут повторялись бы
-        number: i + 1
-      });
-    });
-  }
-  return items;
-}
-
 function toTopicData(id: string, title: string, description: string, items: TopicItem[]): TopicData {
   const counts = {
     videos: items.filter((i) => i.type === 'video').length,
@@ -675,7 +635,7 @@ function toTopicData(id: string, title: string, description: string, items: Topi
   return { id, title, description, items, counts, cover, coverIsVideo };
 }
 
-// папки раздела "Как мы проверяем": темы с folder !== false (сейчас — сканер) и всегда последней "Все видеоотчёты"
+// папки раздела "Как мы проверяем": темы с folder !== false (сейчас — сканер)
 export function getTopics(locale: Locale): TopicData[] {
   const topics = loadTopicsRaw().filter((t) => t.folder);
   const sortedReports = loadRawReports()
@@ -688,15 +648,6 @@ export function getTopics(locale: Locale): TopicData[] {
       pickLocalized(locale, topic.title),
       pickLocalized(locale, topic.description),
       buildTopicItems(topic, sortedReports, locale)
-    )
-  );
-
-  folders.push(
-    toTopicData(
-      ALL_VIDEOS_TOPIC_ID,
-      pickLocalized(locale, ALL_VIDEOS_TITLE),
-      pickLocalized(locale, ALL_VIDEOS_DESCRIPTION),
-      buildAllVideosItems(sortedReports, locale)
     )
   );
 
