@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     // default — для главной (template не действует на page.tsx того же сегмента), template — для вложенных страниц
     title: { default: `${t('home.title')} | ${brand}`, template: `%s | ${brand}` },
     description:
-      'Проверка и диагностика, сопровождение сделки, номерные знаки, страховка, доставка. Видеоотчет по каждому авто.'
+      'Проверка и диагностика, сопровождение сделки, номерные знаки, помощь со страховкой, доставка. Видеоотчет по каждому авто.'
   };
 }
 
