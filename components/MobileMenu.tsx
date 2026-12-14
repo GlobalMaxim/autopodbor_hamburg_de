@@ -9,7 +9,9 @@ import { LANGS } from './LanguageSwitcher';
 
 const ITEM =
   'flex min-h-[48px] items-center justify-center border-b border-line text-center text-base font-medium transition-colors hover:text-accent [@media(max-height:700px)]:min-h-[40px]';
-const SOCIAL_BTN = 'flex h-10 w-10 items-center justify-center rounded-full transition-all hover:opacity-90 active:scale-95';
+// те же иконки, что в футере: цветные логотипы без подложки, зона нажатия 44px
+const SOCIAL_BTN = 'flex h-11 w-11 items-center justify-center transition-opacity hover:opacity-80 active:opacity-60';
+const SOCIAL_ICON = 'h-[22px] w-[22px]';
 
 export default function MobileMenu({
   open,
@@ -314,16 +316,15 @@ export default function MobileMenu({
       </nav>
 
       <div className="mobile-menu-bottom shrink-0 px-5">
-        <div className="flex items-center justify-center gap-4">
+        <div className="flex items-center justify-center gap-3">
           <a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp"
             className={SOCIAL_BTN}
-            style={{ backgroundColor: '#25D366' }}
           >
-            <BrandIcon platform="whatsapp" className="h-[18px] w-[18px] text-white" />
+            <BrandIcon platform="whatsapp" className={`${SOCIAL_ICON} text-[#168A45]`} />
           </a>
           <a
             href={telegramHref}
@@ -331,9 +332,8 @@ export default function MobileMenu({
             rel="noopener noreferrer"
             aria-label="Telegram"
             className={SOCIAL_BTN}
-            style={{ backgroundColor: '#229ED9' }}
           >
-            <BrandIcon platform="telegram" className="h-[18px] w-[18px] text-white" />
+            <BrandIcon platform="telegram" className={`${SOCIAL_ICON} text-[#229ED9]`} />
           </a>
           {instagramUrl && (
             <a
@@ -342,9 +342,8 @@ export default function MobileMenu({
               rel="noopener noreferrer"
               aria-label="Instagram"
               className={SOCIAL_BTN}
-              style={{ backgroundColor: '#E1306C' }}
             >
-              <BrandIcon platform="instagram" className="h-[18px] w-[18px] text-white" />
+              <BrandIcon platform="instagram" className={SOCIAL_ICON} />
             </a>
           )}
           {tiktokUrl && (
@@ -354,9 +353,8 @@ export default function MobileMenu({
               rel="noopener noreferrer"
               aria-label="TikTok"
               className={SOCIAL_BTN}
-              style={{ backgroundColor: '#000000' }}
             >
-              <BrandIcon platform="tiktok" className="h-[18px] w-[18px] text-white" />
+              <BrandIcon platform="tiktok" className={SOCIAL_ICON} />
             </a>
           )}
         </div>
