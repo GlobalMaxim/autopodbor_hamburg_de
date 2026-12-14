@@ -38,7 +38,7 @@ export default function Hero() {
       </div>
 
       <div
-        className="relative flex min-h-[calc(100svh-3.5rem)] max-w-5xl items-start pb-10 pl-5 pr-5 pt-8 sm:pl-[10%] md:h-[calc(100vh-4rem)] md:min-h-0 md:items-center md:py-10"
+        className="relative flex min-h-[calc(100svh-3.5rem)] max-w-5xl overflow-x-clip items-start pb-10 pl-5 pr-5 pt-8 sm:pl-[10%] md:h-[calc(100vh-4rem)] md:min-h-0 md:items-center md:py-10"
         style={{ fontFamily: 'var(--font-manrope)' }}
       >
         <div className="w-full max-w-2xl text-left">
@@ -72,7 +72,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.5 }}
-            className="glass mt-6 max-w-2xl rounded-2xl border border-white/60 px-8 py-6 text-left"
+            className="hero-list mt-6 max-w-2xl py-1 text-left"
           >
             <ul className="space-y-2.5">
               {chips.map((c) => (
