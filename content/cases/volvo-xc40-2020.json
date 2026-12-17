@@ -22,6 +22,6 @@
   },
   "specs": [
     { "label": { "ru": "Год", "de": "Baujahr", "uk": "Рік" }, "value": "2020" },
-    { "label": { "ru": "Пробег", "de": "Kilometerstand", "uk": "Пробіг" }, "value": "109 000 км" }
+    { "label": { "ru": "Пробег", "de": "Kilometerstand", "uk": "Пробіг" }, "value": { "ru": "109 000 км", "de": "109.000 km", "uk": "109 000 км" } }
   ]
 }

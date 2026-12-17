@@ -21,7 +21,7 @@
   },
   "specs": [
     { "label": { "ru": "Год", "de": "Baujahr", "uk": "Рік" }, "value": "2026" },
-    { "label": { "ru": "Пробег", "de": "Kilometerstand", "uk": "Пробіг" }, "value": "5 200 км" },
+    { "label": { "ru": "Пробег", "de": "Kilometerstand", "uk": "Пробіг" }, "value": { "ru": "5 200 км", "de": "5.200 km", "uk": "5 200 км" } },
     { "label": { "ru": "Двигатель", "de": "Motor", "uk": "Двигун" }, "value": { "ru": "2.0 дизель, 190 л.с.", "de": "2.0 Diesel, 190 PS", "uk": "2.0 дизель, 190 к.с." } },
     { "label": { "ru": "Привод", "de": "Antrieb", "uk": "Привід" }, "value": { "ru": "Полный (xDrive)", "de": "Allrad (xDrive)", "uk": "Повний (xDrive)" } }
   ]

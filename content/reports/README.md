@@ -64,7 +64,7 @@ python3 scripts/photos.py <id>
     { "label": { "ru": "Марка" }, "value": "Audi" },
     { "label": { "ru": "Модель" }, "value": "A6 55 TFSI" },
     { "label": { "ru": "Год" }, "value": "2019" },
-    { "label": { "ru": "Пробег" }, "value": "78 000 км" }
+    { "label": { "ru": "Пробег", "de": "Kilometerstand", "uk": "Пробіг" }, "value": { "ru": "78 000 км", "de": "78.000 km", "uk": "78 000 км" } }
   ],
   "videos": [
     { "provider": "bunny", "id": "abcd1234-...", "title": { "ru": "Диагностика сканером" }, "durationSec": 184 }

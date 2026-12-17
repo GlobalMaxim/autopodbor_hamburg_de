@@ -32,7 +32,8 @@
     },
     "datenschutz": {
       "title": "Datenschutz"
-    }
+    },
+    "description": "Fahrzeugprüfung und Diagnose, Kaufbegleitung, Kennzeichen, Hilfe bei der Versicherung, Lieferung. Videobericht zu jedem Fahrzeug."
   },
   "breadcrumbs": {
     "ariaLabel": "Brotkrümelnavigation"
@@ -62,7 +63,8 @@
       "videoReports": "Videoberichte",
       "allServices": "Alle Leistungen",
       "examples": "Beispiele"
-    }
+    },
+    "close": "Schließen"
   },
   "hero": {
     "titleAccent": "AutoPodbor",
@@ -73,7 +75,13 @@
     "cta": "Beratung anfragen",
     "videoReportsLink": "Videoberichte",
     "reviewsLink": "Bewertungen",
-    "verdict": "Experten-Urteil"
+    "verdict": "Experten-Urteil",
+    "chips": [
+      "Fahrzeugprüfung und Diagnose",
+      "Komplette Begleitung beim Kauf",
+      "Kurzzeit- und Ausfuhrkennzeichen",
+      "Kauf und Lieferung – nicht nur für EU-Bürger"
+    ]
   },
   "services": {
     "title": "Leistungen",
@@ -459,5 +467,11 @@
     "ukraine": "Ukraine",
     "copied": "Kopiert",
     "socialsTitle": "Unsere Prüfungen in sozialen Medien"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "text": "Vielleicht ist die Adresse falsch geschrieben oder die Seite existiert nicht mehr.",
+    "home": "Zur Startseite",
+    "contacts": "Kontakt"
   }
 }

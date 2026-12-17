@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { useTranslations } from 'next-intl';
 import type { ReportMedia } from '@/lib/api';
 
 export default function MediaLightbox({
@@ -11,6 +12,7 @@ export default function MediaLightbox({
   media: ReportMedia | null;
   onClose: () => void;
 }) {
+  const t = useTranslations('common');
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const handleClose = () => {
@@ -45,7 +47,7 @@ export default function MediaLightbox({
         >
           <button
             onClick={handleClose}
-            aria-label="Закрыть"
+            aria-label={t('close')}
             className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-surface text-paper shadow-lg transition-colors hover:bg-accent hover:text-white sm:right-8 sm:top-8"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-5 w-5">

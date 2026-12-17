@@ -21,7 +21,7 @@
   },
   "specs": [
     { "label": { "ru": "Первая регистрация", "de": "Erstzulassung", "uk": "Перша реєстрація" }, "value": "11/2026" },
-    { "label": { "ru": "Пробег", "de": "Kilometerstand", "uk": "Пробіг" }, "value": "20 км" },
+    { "label": { "ru": "Пробег", "de": "Kilometerstand", "uk": "Пробіг" }, "value": { "ru": "20 км", "de": "20 km", "uk": "20 км" } },
     { "label": { "ru": "Двигатель", "de": "Motor", "uk": "Двигун" }, "value": { "ru": "Бензин, 297 кВт (404 л.с.)", "de": "Benzin, 297 kW (404 PS)", "uk": "Бензин, 297 кВт (404 к.с.)" } },
     { "label": { "ru": "Коробка передач", "de": "Getriebe", "uk": "Коробка передач" }, "value": { "ru": "Автомат", "de": "Automatik", "uk": "Автомат" } },
     { "label": { "ru": "Привод", "de": "Antrieb", "uk": "Привід" }, "value": { "ru": "Полный (4Matic)", "de": "Allrad (4Matic)", "uk": "Повний (4Matic)" } },

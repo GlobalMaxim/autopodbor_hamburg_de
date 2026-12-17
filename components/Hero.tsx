@@ -6,20 +6,14 @@ import { Link } from '@/i18n/navigation';
 import Parallax from './Parallax';
 import { telegramUrl } from '@/lib/content';
 
-// список услуг вместо текстового подзаголовка
-const chips = [
-  'Проверка и диагностика',
-  'Полное сопровождение сделки',
-  'Временные и экспортные номера',
-  'Организация покупки и доставки не только для жителей ЕС'
-];
-
 // вторичные кнопки: на мобильном по две в ряд под основной, на десктопе в одну линию
 const SECONDARY_BTN =
   'font-[family-name:var(--font-inter)] glass btn-video-reports inline-flex w-[calc(50%-6px)] items-center justify-center gap-2 whitespace-nowrap rounded-2xl border border-black/10 px-2.5 py-3 text-sm font-semibold text-paper shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_4px_14px_-4px_rgba(0,0,0,0.15)] transition-all duration-300 hover:scale-[1.03] hover:border-black/15 motion-reduce:transition-none motion-reduce:hover:scale-100 md:w-auto md:px-6';
 
 export default function Hero() {
   const t = useTranslations('hero');
+  // список услуг вместо текстового подзаголовка
+  const chips = t.raw('chips') as string[];
 
   return (
     <section className="relative border-b border-line">

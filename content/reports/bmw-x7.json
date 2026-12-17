@@ -8,7 +8,7 @@
   "priceEur": 75500,
   "specs": [
     { "label": { "ru": "Год", "de": "Baujahr", "uk": "Рік" }, "value": "2025" },
-    { "label": { "ru": "Пробег", "de": "Kilometerstand", "uk": "Пробіг" }, "value": "11 000 км" },
+    { "label": { "ru": "Пробег", "de": "Kilometerstand", "uk": "Пробіг" }, "value": { "ru": "11 000 км", "de": "11.000 km", "uk": "11 000 км" } },
     { "label": { "ru": "Двигатель", "de": "Leistung", "uk": "Двигун" }, "value": "259kW (352PS)" },
     { "label": { "ru": "Тип топлива", "de": "Kraftstoffart", "uk": "Тип палива" }, "value": { "ru": "Дизель", "de": "Diesel", "uk": "Дизель" } }
  

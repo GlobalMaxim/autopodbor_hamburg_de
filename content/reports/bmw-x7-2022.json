@@ -8,7 +8,7 @@
   "priceEur": 69000,
   "specs": [
     { "label": { "ru": "Год", "de": "Baujahr", "uk": "Рік" }, "value": "2022" },
-    { "label": { "ru": "Пробег", "de": "Kilometerstand", "uk": "Пробіг" }, "value": "32 000 км" },
+    { "label": { "ru": "Пробег", "de": "Kilometerstand", "uk": "Пробіг" }, "value": { "ru": "32 000 км", "de": "32.000 km", "uk": "32 000 км" } },
     { "label": { "ru": "Двигатель", "de": "Leistung", "uk": "Двигун" }, "value": "250kW (340PS)" },
     { "label": { "ru": "Тип топлива", "de": "Kraftstoffart", "uk": "Тип палива" }, "value": { "ru": "Дизель", "de": "Diesel", "uk": "Дизель" } }
  
