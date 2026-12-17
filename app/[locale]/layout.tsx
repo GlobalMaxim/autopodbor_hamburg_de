@@ -4,6 +4,7 @@ import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server
 import { notFound } from 'next/navigation';
 import { Inter, Manrope } from 'next/font/google';
 import { routing } from '@/i18n/routing';
+import { SITE_URL } from '@/lib/siteUrl';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import RouteProgress from '@/components/RouteProgress';
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const brand = 'AutoPodbor Hamburg';
 
   return {
-    metadataBase: new URL('https://auto-podbor-hamburg.de'),
+    metadataBase: new URL(SITE_URL),
     // default — для главной (template не действует на page.tsx того же сегмента), template — для вложенных страниц
     title: { default: `${t('home.title')} | ${brand}`, template: `%s | ${brand}` },
     description:
