@@ -1,7 +1,7 @@
 {
   "meta": {
     "home": {
-      "title": "Fahrzeugsuche und Fahrzeugprüfung in Hamburg"
+      "title": "Gebrauchtwagencheck & Autosuche in Hamburg"
     },
     "about": {
       "title": "Über uns"
@@ -69,7 +69,7 @@
   "hero": {
     "titleAccent": "AutoPodbor",
     "titleRest": "Hamburg",
-    "eyebrowPre": "Fahrzeugsuche und -prüfung ",
+    "eyebrowPre": "Gebrauchtwagencheck und Autosuche ",
     "eyebrowAccent": "in Deutschland",
     "subtitle": "Fahrzeugsuche und -prüfung schlüsselfertig mit Kaufbegleitung.",
     "cta": "Beratung anfragen",
